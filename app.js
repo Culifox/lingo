@@ -49,7 +49,7 @@
   function norm(s) { return String(s).toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim(); }
 
   var murphyOrdered = D.murphyUnits; // порядок как в учебнике
-  function dog(name, cls) { return '<img class="cat ' + (cls || '') + '" src="dogs/' + name + '.jpg" alt="">'; }
+  function dog(name, cls) { return '<img class="cat ' + (cls || '') + '" src="dogs/' + name + '.png" alt="">'; }
 
   var BOOKS = {
     murphy: { name: 'Murphy: Grammar in Use', short: 'M', units: function () { return murphyOrdered; }, sections: function () { return D.murphySections; } },
