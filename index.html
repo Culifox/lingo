@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Lingo · От B1 к B2</title>
-  <meta name="description" content="Lingo — от B1 к B2: твой план на 6 месяцев (Синий Мёрфи и Business Vocabulary in Use)" />
+  <title>Lingo</title>
+  <meta name="description" content="Lingo: уроки английского, словарик и сленг" />
   <meta name="theme-color" content="#F9FAF8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -13,70 +13,38 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <main id="app-main" class="app-main" aria-live="polite"></main>
-
+    <main id="app-main" class="app-main"></main>
     <nav class="bottom-nav" aria-label="Основная навигация">
-      <button type="button" class="nav-btn is-active" data-tab="today">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.8l2.2 6.4 6.4 2.2-6.4 2.2L12 20l-2.2-6.4L3.4 11.4l6.4-2.2L12 2.8z"/>
-          </svg>
-        </span>
-        <span class="nav-label">Сегодня</span>
+      <button type="button" class="nav-btn is-active" data-tab="lessons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Уроки</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="books">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-        </span>
-        <span class="nav-label">Учебники</span>
+      <button type="button" class="nav-btn" data-tab="words">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 9.5h7M8.5 14h4.5"/></svg>
+        <span>Слова</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="vocab">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="4"/>
-            <path d="M8.5 9.5h7M8.5 14h4.5"/>
-          </svg>
-        </span>
-        <span class="nav-label">Словарь</span>
+      <button type="button" class="nav-btn" data-tab="slang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>
+        <span>Сленг</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="errors">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"/>
-            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
-          </svg>
-        </span>
-        <span class="nav-label">Ошибки</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="progress">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 17l6-6 4 4 7-8"/>
-            <path d="M15 7h5v5"/>
-          </svg>
-        </span>
-        <span class="nav-label">Прогресс</span>
+      <button type="button" class="nav-btn" data-tab="me">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+        <span>Прогресс</span>
       </button>
     </nav>
   </div>
-
-  <div id="modal-root" class="modal-root" hidden></div>
-  <div id="toast-root" class="toast-root" aria-live="polite"></div>
-  <canvas id="story-canvas" width="1080" height="1920" hidden></canvas>
+  <div id="toast" class="toast" hidden></div>
 
   <script src="supabase.min.js"></script>
   <script src="murphy.js"></script>
   <script src="business.js"></script>
+  <script src="lessons.js"></script>
+  <script src="lessons2.js"></script>
+  <script src="slang.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
-  "name": "Lingo · От B1 к B2",
+  "name": "Lingo",
   "short_name": "Lingo",
-  "description": "Lingo — от B1 к B2: твой план на 6 месяцев",
+  "description": "Lingo: уроки английского, словарик и сленг",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F9FAF8",
