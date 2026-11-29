@@ -227,7 +227,7 @@
       '<div class="lab en">' + esc(r.en) + '</div>' + dog(r.cat, 'react-cat') + '<div class="lab ru">' + esc(r.ru) + '</div>' +
       '<button class="btn small ' + (has ? 'ghost' : 'navy') + ' react-add" data-act="react-add" data-id="' + r.id + '"' + (has ? ' disabled' : '') + '>' + (has ? 'В словаре' : '+ В словарь') + '</button></div>';
   }
-  var SHOW_REACT = false; // реакции с мемами включим, когда будут готовы
+  var SHOW_REACT = true; // реакции с вестиками включены
   function renderSlang() {
     var isReact = SHOW_REACT && ui.slangMode === 'react';
     var weeks = isReact ? D.reactWeeks : D.slangWeeks;
