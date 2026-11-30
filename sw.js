@@ -1,4 +1,4 @@
-var CACHE_NAME = 'lingo-v19';
+var CACHE_NAME = 'lingo-v20';
 var ASSETS = [
   './', './index.html', './styles.css', './app.js', './supabase.min.js',
   './murphy.js', './business.js', './lessons.js', './lessons2.js', './articles.js', './slang.js',
