@@ -148,3 +148,53 @@ body { background: #F7F8FF; }
 .react.pink .swoosh path { stroke: var(--pinkc); }
 .hint { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
 .navy-card .hero-cat { width: 42%; max-width: 170px; flex: 0.9; margin: -6px -6px -6px 0; }
+
+/* ---------- Статьи и новогодний вайб ---------- */
+.bottom-nav { gap: 2px; padding-left: 6px; padding-right: 6px; }
+.nav-btn { font-size: 11px; }
+.nav-btn svg { width: 22px; height: 22px; }
+
+.winter-hero {
+  position: relative; overflow: hidden; border: 0; color: #fff;
+  background: linear-gradient(135deg, #253A82 0%, #3B55AE 58%, #3F8784 100%);
+  padding-top: 28px;
+}
+.winter-hero .hero-title { color: var(--lime); }
+.winter-hero .hero-sub { font-size: 13px; color: rgba(255,255,255,.84); margin: 0; }
+.garland { position: absolute; top: 0; left: 0; right: 0; height: 24px; pointer-events: none; }
+.snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.snow i {
+  position: absolute; top: -10px; border-radius: 50%; background: rgba(255,255,255,.55);
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+  15% { opacity: .85; }
+  85% { opacity: .7; }
+  100% { transform: translateY(190px) translateX(14px); opacity: 0; }
+}
+
+.art-card { cursor: pointer; position: relative; transition: transform .15s; }
+.art-card:active { transform: scale(.99); }
+.art-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.pill { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--ind-soft); color: var(--navy); }
+.pill.winter { background: #E3F3FF; color: #22548A; }
+.pill.done-pill { background: #E7F7DF; color: #2D6A2E; }
+.art-title { font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.25; margin: 0 0 4px; }
+.art-ru { font-size: 14px; color: var(--text-soft); margin: 0 0 10px; }
+.art-topics { display: flex; gap: 6px; flex-wrap: wrap; }
+.art-topic { font-size: 12px; padding: 3px 8px; border-radius: 8px; background: var(--soft); color: var(--text-soft); }
+
+.art-body { font-size: 16px; line-height: 1.65; }
+.art-body p { margin: 0 0 12px; }
+.art-body h3 { font-size: 17px; color: var(--navy); margin: 18px 0 8px; }
+.art-intro { font-size: 15px; color: var(--navy); background: var(--sky-bg); border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; line-height: 1.5; }
+.activity-box { background: linear-gradient(135deg, #F2FDC4 0%, #E3F3FF 100%); border: 0; }
+.activity-box .rule-h { color: var(--navy); margin-bottom: 6px; }
+.vitem { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.vitem:last-child { border-bottom: 0; padding-bottom: 0; }
+.vitem:first-child { padding-top: 0; }
+.vitem .grow { flex: 1; }
+.vitem-en { font-weight: 800; color: var(--navy); font-size: 15px; }
+.vitem-ru { font-size: 14px; color: var(--text); margin-top: 1px; }
+.vitem-ex { font-size: 13px; color: var(--text-soft); font-style: italic; margin-top: 4px; }

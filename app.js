@@ -7,13 +7,13 @@
   var INTERVALS = [1, 3, 7, 14, 30];
 
   var state = load();
-  var ui = { tab: 'lessons', shelf: null, unit: null, ex: null, review: null, slangMode: 'phrases', user: null };
+  var ui = { tab: 'lessons', shelf: null, unit: null, ex: null, article: null, review: null, slangMode: 'phrases', user: null };
   var main = document.getElementById('app-main');
 
   /* ---------- состояние ---------- */
-  function blank() { return { units: {}, words: [], ts: 0 }; }
+  function blank() { return { units: {}, words: [], articles: {}, ts: 0 }; }
   function load() {
-    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.units) return s; } catch (e) {}
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.units) { s.articles = s.articles || {}; return s; } } catch (e) {}
     return blank();
   }
   var pushTimer = null;
@@ -35,6 +35,7 @@
     return sb.from('user_progress').select('state').eq('user_id', ui.user.id).maybeSingle().then(function (r) {
       var remote = r.data && r.data.state && r.data.state.lingo2;
       if (remote && remote.ts > (state.ts || 0)) {
+        remote.articles = remote.articles || {};
         state = remote; localStorage.setItem(KEY, JSON.stringify(state));
       } else { push(); }
       render();
@@ -277,12 +278,79 @@
     });
   }
 
+  /* ---------- Статьи ---------- */
+  function winterGarland() {
+    return '<svg class="garland" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M0 4 Q 90 22, 180 6 T 360 8" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6"/>' +
+      '<circle cx="38" cy="12" r="4" fill="#E3FC87"/><circle cx="92" cy="15" r="4.5" fill="#FFEFA0"/>' +
+      '<circle cx="148" cy="11" r="4" fill="#C0E0FF"/><circle cx="208" cy="10" r="4.5" fill="#FFB3F5"/>' +
+      '<circle cx="268" cy="15" r="4" fill="#E3FC87"/><circle cx="322" cy="11" r="4.5" fill="#FFEFA0"/></svg>' +
+      '<div class="snow" aria-hidden="true">' +
+      '<i style="left:8%;width:5px;height:5px;animation-duration:7s;animation-delay:-1s"></i>' +
+      '<i style="left:24%;width:4px;height:4px;animation-duration:9s;animation-delay:-4s"></i>' +
+      '<i style="left:46%;width:6px;height:6px;animation-duration:8s;animation-delay:-2s"></i>' +
+      '<i style="left:68%;width:4px;height:4px;animation-duration:10s;animation-delay:-6s"></i>' +
+      '<i style="left:86%;width:5px;height:5px;animation-duration:7.5s;animation-delay:-3s"></i></div>';
+  }
+  function renderArticles() {
+    var list = D.articles || [];
+    if (ui.article) {
+      var art = list.filter(function (a) { return a.id === ui.article; })[0];
+      if (art) return renderArticle(art);
+    }
+    var readCount = list.filter(function (a) { return state.articles && state.articles[a.id]; }).length;
+    var h = '<h1>Статьи</h1><p class="sub">Живое чтение для уровня B1–B2</p>' +
+      '<div class="card hero winter-hero">' + winterGarland() +
+      '<div class="hero-text"><div class="hero-title">Зимняя подборка</div>' +
+      '<div class="hero-name">Уютный декабрь</div>' +
+      '<p class="hero-sub">Прочитано ' + readCount + ' из ' + list.length + '</p></div>' +
+      dog('dog-winter', 'hero-cat') + '</div>';
+    h += '<h2>Новогодние статьи</h2>';
+    list.forEach(function (a) {
+      var done = state.articles && state.articles[a.id];
+      h += '<div class="card art-card" data-act="open-article" data-id="' + a.id + '">' +
+        '<div class="art-meta"><span class="pill">' + esc(a.level) + '</span><span class="pill winter">' + a.mins + ' мин</span>' +
+        (done ? '<span class="pill done-pill">Прочитано</span>' : '') + '</div>' +
+        '<div class="art-title">' + esc(a.title) + '</div>' +
+        '<div class="art-ru">' + esc(a.ruTitle) + '</div>' +
+        '<div class="art-topics">' + a.topics.map(function (t) { return '<span class="art-topic">' + esc(t) + '</span>'; }).join('') + '</div></div>';
+    });
+    main.innerHTML = h;
+  }
+  function renderArticle(a) {
+    var done = state.articles && state.articles[a.id];
+    var h = '<button class="back" data-act="close-article">← К статьям</button>' +
+      '<div class="art-meta"><span class="pill">' + esc(a.level) + '</span><span class="pill winter">' + a.mins + ' мин</span></div>' +
+      '<h1>' + esc(a.title) + '</h1><p class="sub">' + esc(a.ruTitle) + '</p>' +
+      '<div class="art-intro">' + esc(a.intro) + '</div><div class="card art-body">';
+    a.sections.forEach(function (sec) {
+      h += '<h3>' + esc(sec.h) + '</h3>' + sec.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    });
+    h += '</div>';
+    if (a.vocab && a.vocab.length) {
+      h += '<h2>Слова из статьи</h2><div class="card">';
+      a.vocab.forEach(function (v, idx) {
+        var has = state.words.some(function (w) { return norm(w.en) === norm(v.en); });
+        h += '<div class="vitem"><div class="grow"><div class="vitem-en">' + esc(v.en) + '</div><div class="vitem-ru">' + esc(v.ru) + '</div>' +
+          (v.ex ? '<div class="vitem-ex">' + esc(v.ex) + '</div>' : '') + '</div>' +
+          '<button class="btn small ' + (has ? 'ghost' : 'sec') + '" data-act="art-word" data-id="' + a.id + '" data-i="' + idx + '"' + (has ? ' disabled' : '') + '>' + (has ? 'В словаре' : '+') + '</button></div>';
+      });
+      h += '</div>';
+    }
+    if (a.activity) {
+      h += '<div class="card activity-box"><div class="rule-h">Маленькое задание</div><p style="margin:0 0 6px;font-weight:700">' + esc(a.activity) + '</p>' +
+        (a.activityRu ? '<div class="cap">' + esc(a.activityRu) + '</div>' : '') + '</div>';
+    }
+    h += '<button class="btn ' + (done ? 'ghost' : 'sage') + '" data-act="toggle-article" data-id="' + a.id + '">' + (done ? 'Прочитано (снять отметку)' : 'Отметить прочитанной') + '</button>';
+    main.innerHTML = h;
+  }
+
   /* ---------- общий рендер и события ---------- */
   function render() {
     document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.toggle('is-active', b.dataset.tab === ui.tab); });
-    ({ lessons: renderLessons, words: renderWords, slang: renderSlang, me: renderMe })[ui.tab]();
+    ({ lessons: renderLessons, articles: renderArticles, words: renderWords, slang: renderSlang, me: renderMe })[ui.tab]();
   }
-  function go(tab) { ui.tab = tab; ui.shelf = ui.unit = ui.ex = ui.review = null; render(); window.scrollTo(0, 0); }
+  function go(tab) { ui.tab = tab; ui.shelf = ui.unit = ui.ex = ui.article = ui.review = null; render(); window.scrollTo(0, 0); }
 
   document.querySelector('.bottom-nav').addEventListener('click', function (e) {
     var b = e.target.closest('.nav-btn'); if (b) go(b.dataset.tab);
@@ -325,6 +393,20 @@
     else if (a === 'react-add') {
       var r2 = [].concat.apply([], D.reactWeeks).filter(function (x) { return x.id === id; })[0];
       if (addWord(r2.en, r2.ru, '')) toast('Добавлено в словарь'); else return;
+    }
+    else if (a === 'open-article') { ui.article = id; }
+    else if (a === 'close-article') { ui.article = null; }
+    else if (a === 'toggle-article') {
+      state.articles = state.articles || {};
+      if (state.articles[id]) { delete state.articles[id]; toast('Отметка снята'); }
+      else { state.articles[id] = true; toast('Статья прочитана'); }
+      save(); render(); return;
+    }
+    else if (a === 'art-word') {
+      var art2 = (D.articles || []).filter(function (x) { return x.id === id; })[0];
+      var vw = art2 && art2.vocab[+el.dataset.i];
+      if (vw && addWord(vw.en, vw.ru, vw.ex)) { toast('Добавлено в словарь'); render(); }
+      return;
     }
     else if (a === 'login') { auth('login'); return; }
     else if (a === 'signup') { auth('signup'); return; }

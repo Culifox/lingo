@@ -1,8 +1,8 @@
-var CACHE_NAME = 'lingo-v18';
+var CACHE_NAME = 'lingo-v19';
 var ASSETS = [
   './', './index.html', './styles.css', './app.js', './supabase.min.js',
-  './murphy.js', './business.js', './lessons.js', './lessons2.js', './slang.js',
-  './manifest.webmanifest', './dogs/dog-yikes.png', './dogs/dog-cool.png', './dogs/dog-no-way.png', './dogs/dog-welp.png', './dogs/dog-so-yeah.png', './dogs/dog-nerd.png', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
+  './murphy.js', './business.js', './lessons.js', './lessons2.js', './articles.js', './slang.js',
+  './manifest.webmanifest', './dogs/dog-yikes.png', './dogs/dog-cool.png', './dogs/dog-no-way.png', './dogs/dog-welp.png', './dogs/dog-so-yeah.png', './dogs/dog-nerd.png', './dogs/dog-winter.png', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', function (event) {
