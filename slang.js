@@ -72,6 +72,8 @@
       { id: 'r3', en: 'So, yeah...', ru: 'Итак... (неловкая пауза)', cat: 'dog-so-yeah', tone: 'sky' }
     ],
     [
+      { id: 'r13', en: 'Are you for real?', ru: 'Да ну, серьёзно?', cat: 'dog-no-way', tone: 'sky' },
+      { id: 'r14', en: 'Cozy mode: on.', ru: 'Режим уюта включён', cat: 'dog-winter', tone: 'lime' },
       { id: 'r4', en: 'Cool. Cool-cool-cool.', ru: 'Круто (иронично)', cat: 'dog-cool', tone: 'pink' },
       { id: 'r5', en: 'Ain\'t no way.', ru: 'Да быть не может', cat: 'dog-no-way', tone: 'lilac' },
       { id: 'r6', en: 'Well, actually...', ru: 'Ну вообще-то...', cat: 'dog-nerd', tone: 'lime' }
