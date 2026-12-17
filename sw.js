@@ -1,7 +1,7 @@
-var CACHE_NAME = 'lingo-v22';
+var CACHE_NAME = 'lingo-v23';
 var ASSETS = [
   './', './index.html', './styles.css', './app.js', './supabase.min.js',
-  './murphy.js', './business.js', './lessons.js', './lessons2.js', './articles.js', './slang.js',
+  './murphy.js', './business.js', './lessons.js', './lessons2.js', './articles.js', './songs.js', './slang.js',
   './manifest.webmanifest', './dogs/dog-yikes.png', './dogs/dog-cool.png', './dogs/dog-no-way.png', './dogs/dog-welp.png', './dogs/dog-so-yeah.png', './dogs/dog-nerd.png', './dogs/dog-winter.png', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
 

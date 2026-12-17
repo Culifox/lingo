@@ -210,3 +210,25 @@ body { background: #F7F8FF; }
 .vitem-en { font-weight: 800; color: var(--navy); font-size: 15px; }
 .vitem-ru { font-size: 14px; color: var(--text); margin-top: 1px; }
 .vitem-ex { font-size: 13px; color: var(--text-soft); font-style: italic; margin-top: 4px; }
+
+.yt-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none; background: #FF2D2D; color: #fff; margin: 0 0 14px;
+}
+.yt-btn:active { opacity: .9; }
+.song-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 10px; }
+.song-head-row h2 { margin: 0; }
+.song-sec { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.song-sec:first-child { padding-top: 0; }
+.song-sec:last-child { border-bottom: 0; padding-bottom: 0; }
+.song-sec-h { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--text-soft); margin: 0 0 10px; }
+.song-line { margin: 0 0 10px; }
+.song-line:last-child { margin-bottom: 0; }
+.song-en { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+.song-ru { font-size: 14px; color: var(--text-soft); line-height: 1.4; margin-top: 2px; }
+.gram-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.gram-item:first-child { padding-top: 0; }
+.gram-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.gram-t { font-size: 15px; font-weight: 800; color: var(--navy); margin: 0 0 4px; }
+.gram-q { font-size: 13px; font-weight: 700; color: #22548A; background: #E3F3FF; border-radius: 8px; padding: 6px 10px; margin: 0 0 6px; line-height: 1.4; }
+.gram-p { font-size: 14px; color: var(--text); line-height: 1.5; margin: 0; }

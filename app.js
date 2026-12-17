@@ -7,13 +7,13 @@
   var INTERVALS = [1, 3, 7, 14, 30];
 
   var state = load();
-  var ui = { tab: 'lessons', shelf: null, unit: null, ex: null, article: null, review: null, slangMode: 'phrases', user: null };
+  var ui = { tab: 'lessons', shelf: null, unit: null, ex: null, article: null, song: null, artMode: 'articles', songTr: true, review: null, slangMode: 'phrases', user: null };
   var main = document.getElementById('app-main');
 
   /* ---------- состояние ---------- */
-  function blank() { return { units: {}, words: [], articles: {}, ts: 0 }; }
+  function blank() { return { units: {}, words: [], articles: {}, songs: {}, ts: 0 }; }
   function load() {
-    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.units) { s.articles = s.articles || {}; return s; } } catch (e) {}
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.units) { s.articles = s.articles || {}; s.songs = s.songs || {}; return s; } } catch (e) {}
     return blank();
   }
   var pushTimer = null;
@@ -36,6 +36,7 @@
       var remote = r.data && r.data.state && r.data.state.lingo2;
       if (remote && remote.ts > (state.ts || 0)) {
         remote.articles = remote.articles || {};
+        remote.songs = remote.songs || {};
         state = remote; localStorage.setItem(KEY, JSON.stringify(state));
       } else { push(); }
       render();
@@ -294,12 +295,41 @@
   }
   function renderArticles() {
     var list = D.articles || [];
+    var songs = D.songs || [];
     if (ui.article) {
       var art = list.filter(function (a) { return a.id === ui.article; })[0];
       if (art) return renderArticle(art);
     }
+    if (ui.song) {
+      var sg = songs.filter(function (s) { return s.id === ui.song; })[0];
+      if (sg) return renderSong(sg);
+    }
+    var isSongs = ui.artMode === 'songs';
+    var seg = '<div class="seg"><button class="' + (!isSongs ? 'on' : '') + '" data-act="art-mode" data-id="articles">Статьи</button>' +
+      '<button class="' + (isSongs ? 'on' : '') + '" data-act="art-mode" data-id="songs">Песни</button></div>';
+    if (isSongs) {
+      var doneSongs = songs.filter(function (s) { return state.songs && state.songs[s.id]; }).length;
+      var sh = '<h1>Песни</h1><p class="sub">Разбираем хиты по куплетам, фразам и грамматике</p>' + seg +
+        '<div class="card hero winter-hero">' + winterGarland() +
+        '<div class="hero-text"><div class="hero-title">Зимний плейлист</div>' +
+        '<div class="hero-name">Английский по песням</div>' +
+        '<p class="hero-sub">Разобрано ' + doneSongs + ' из ' + songs.length + '</p></div>' +
+        dog('dog-winter', 'hero-cat') + '</div>';
+      sh += '<h2>Новогодние песни</h2>';
+      songs.forEach(function (s) {
+        var done = state.songs && state.songs[s.id];
+        sh += '<div class="card art-card" data-act="open-song" data-id="' + s.id + '">' +
+          '<div class="art-meta"><span class="pill">' + esc(s.level) + '</span><span class="pill winter">' + esc(s.artist) + '</span>' +
+          (done ? '<span class="pill done-pill">Разобрано</span>' : '') + '</div>' +
+          '<div class="art-title">' + esc(s.title) + '</div>' +
+          '<div class="art-ru">' + esc(s.ruTitle) + '</div>' +
+          '<div class="art-topics">' + s.topics.map(function (t) { return '<span class="art-topic">' + esc(t) + '</span>'; }).join('') + '</div></div>';
+      });
+      main.innerHTML = sh;
+      return;
+    }
     var readCount = list.filter(function (a) { return state.articles && state.articles[a.id]; }).length;
-    var h = '<h1>Статьи</h1><p class="sub">Живое чтение для уровня B1–B2</p>' +
+    var h = '<h1>Статьи</h1><p class="sub">Живое чтение для уровня B1–B2</p>' + seg +
       '<div class="card hero winter-hero">' + winterGarland() +
       '<div class="hero-text"><div class="hero-title">Зимняя подборка</div>' +
       '<div class="hero-name">Уютный декабрь</div>' +
@@ -315,6 +345,51 @@
         '<div class="art-ru">' + esc(a.ruTitle) + '</div>' +
         '<div class="art-topics">' + a.topics.map(function (t) { return '<span class="art-topic">' + esc(t) + '</span>'; }).join('') + '</div></div>';
     });
+    main.innerHTML = h;
+  }
+  function renderSong(s) {
+    var done = state.songs && state.songs[s.id];
+    var h = '<button class="back" data-act="close-song">← К песням</button>' +
+      '<div class="art-meta"><span class="pill">' + esc(s.level) + '</span><span class="pill winter">' + esc(s.artist) + (s.year ? ' • ' + s.year : '') + '</span></div>' +
+      '<h1>' + esc(s.title) + '</h1><p class="sub">' + esc(s.ruTitle) + '</p>';
+    if (s.youtube) {
+      h += '<a class="btn yt-btn" href="' + esc(s.youtube) + '" target="_blank" rel="noopener">▶ Слушать на YouTube</a>';
+    }
+    if (s.intro) {
+      h += '<div class="art-intro">' + esc(s.intro) + '</div>';
+    }
+    h += '<div class="song-head-row"><h2>Текст по куплетам</h2>' +
+      '<button class="btn small ghost" data-act="toggle-song-tr">' + (ui.songTr ? 'Скрыть перевод' : 'Показать перевод') + '</button></div>' +
+      '<div class="card">';
+    (s.sections || []).forEach(function (sec) {
+      h += '<div class="song-sec"><div class="song-sec-h">' + esc(sec.label) + '</div>';
+      sec.lines.forEach(function (ln) {
+        h += '<div class="song-line"><div class="song-en">' + esc(ln.en) + '</div>' +
+          (ui.songTr && ln.ru ? '<div class="song-ru">' + esc(ln.ru) + '</div>' : '') + '</div>';
+      });
+      h += '</div>';
+    });
+    h += '</div>';
+    if (s.vocab && s.vocab.length) {
+      h += '<h2>Фразы и слова из песни</h2><div class="card">';
+      s.vocab.forEach(function (v, idx) {
+        var has = state.words.some(function (w) { return norm(w.en) === norm(v.en); });
+        h += '<div class="vitem"><div class="grow"><div class="vitem-en">' + esc(v.en) + '</div><div class="vitem-ru">' + esc(v.ru) + '</div>' +
+          (v.ex ? '<div class="vitem-ex">' + esc(v.ex) + '</div>' : '') + '</div>' +
+          '<button class="btn small ' + (has ? 'ghost' : 'sec') + '" data-act="song-word" data-id="' + s.id + '" data-i="' + idx + '"' + (has ? ' disabled' : '') + '>' + (has ? 'В словаре' : '+') + '</button></div>';
+      });
+      h += '</div>';
+    }
+    if (s.grammar && s.grammar.length) {
+      h += '<h2>Грамматика из песни</h2><div class="card">';
+      s.grammar.forEach(function (g) {
+        h += '<div class="gram-item"><div class="gram-t">' + esc(g.title) + '</div>' +
+          (g.quote ? '<div class="gram-q">' + esc(g.quote) + '</div>' : '') +
+          '<p class="gram-p">' + esc(g.text) + '</p></div>';
+      });
+      h += '</div>';
+    }
+    h += '<button class="btn ' + (done ? 'ghost' : 'sage') + '" data-act="toggle-song" data-id="' + s.id + '">' + (done ? 'Разобрано (снять отметку)' : 'Отметить разобранной') + '</button>';
     main.innerHTML = h;
   }
   function renderArticle(a) {
@@ -350,7 +425,7 @@
     document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.toggle('is-active', b.dataset.tab === ui.tab); });
     ({ lessons: renderLessons, articles: renderArticles, words: renderWords, slang: renderSlang, me: renderMe })[ui.tab]();
   }
-  function go(tab) { ui.tab = tab; ui.shelf = ui.unit = ui.ex = ui.article = ui.review = null; render(); window.scrollTo(0, 0); }
+  function go(tab) { ui.tab = tab; ui.shelf = ui.unit = ui.ex = ui.article = ui.song = ui.review = null; render(); window.scrollTo(0, 0); }
 
   document.querySelector('.bottom-nav').addEventListener('click', function (e) {
     var b = e.target.closest('.nav-btn'); if (b) go(b.dataset.tab);
@@ -394,8 +469,24 @@
       var r2 = [].concat.apply([], D.reactWeeks).filter(function (x) { return x.id === id; })[0];
       if (addWord(r2.en, r2.ru, '')) toast('Добавлено в словарь'); else return;
     }
+    else if (a === 'art-mode') { ui.artMode = id; ui.article = ui.song = null; }
     else if (a === 'open-article') { ui.article = id; }
     else if (a === 'close-article') { ui.article = null; }
+    else if (a === 'open-song') { ui.song = id; }
+    else if (a === 'close-song') { ui.song = null; }
+    else if (a === 'toggle-song-tr') { ui.songTr = !ui.songTr; render(); return; }
+    else if (a === 'toggle-song') {
+      state.songs = state.songs || {};
+      if (state.songs[id]) { delete state.songs[id]; toast('Отметка снята'); }
+      else { state.songs[id] = true; toast('Песня разобрана'); }
+      save(); render(); return;
+    }
+    else if (a === 'song-word') {
+      var sg2 = (D.songs || []).filter(function (x) { return x.id === id; })[0];
+      var sw = sg2 && sg2.vocab[+el.dataset.i];
+      if (sw && addWord(sw.en, sw.ru, sw.ex)) { toast('Добавлено в словарь'); render(); }
+      return;
+    }
     else if (a === 'toggle-article') {
       state.articles = state.articles || {};
       if (state.articles[id]) { delete state.articles[id]; toast('Отметка снята'); }
