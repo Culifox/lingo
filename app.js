@@ -366,7 +366,7 @@
     if (s.intro) {
       h += '<div class="art-intro">' + esc(s.intro) + '</div>';
     }
-    h += '<div class="dict-tip">Выдели любое слово или фразу — появится перевод и кнопка «+ В словарик»</div>';
+    h += '<div class="dict-tip">Нажми на любое слово или выдели фразу — появится перевод и кнопка «+ В словарик»</div>';
     h += '<div class="song-head-row"><h2>Текст по куплетам</h2>' +
       '<button class="btn small ghost" data-act="toggle-song-tr">' + (ui.songTr ? 'Скрыть перевод' : 'Показать перевод') + '</button></div>' +
       '<div class="card">';
@@ -407,7 +407,7 @@
       '<div class="art-meta"><span class="pill">' + esc(a.level) + '</span><span class="pill winter">' + a.mins + ' мин</span></div>' +
       '<h1>' + esc(a.title) + '</h1><p class="sub">' + esc(a.ruTitle) + '</p>' +
       '<div class="art-intro">' + esc(a.intro) + '</div>' +
-      '<div class="dict-tip">Выдели любое слово или фразу — появится перевод и кнопка «+ В словарик»</div>' +
+      '<div class="dict-tip">Нажми на любое слово или выдели фразу — появится перевод и кнопка «+ В словарик»</div>' +
       '<div class="card art-body">';
     a.sections.forEach(function (sec) {
       h += '<h3>' + esc(sec.h) + '</h3>' + sec.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
