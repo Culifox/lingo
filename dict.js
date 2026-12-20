@@ -602,9 +602,80 @@
     }, 180);
   }
 
+  /* ---------- быстрый тап одним пальцем по любому английскому слову ---------- */
+  function getWordAtPoint(x, y) {
+    var node = null;
+    var offset = 0;
+    try {
+      if (document.caretRangeFromPoint) {
+        var r = document.caretRangeFromPoint(x, y);
+        if (r) { node = r.startContainer; offset = r.startOffset; }
+      } else if (document.caretPositionFromPoint) {
+        var pos = document.caretPositionFromPoint(x, y);
+        if (pos) { node = pos.offsetNode; offset = pos.offset; }
+      }
+    } catch (e) { return null; }
+
+    if (!node || node.nodeType !== 3) return null;
+    var txt = node.nodeValue || '';
+    if (!txt || !/[A-Za-z]/.test(txt)) return null;
+
+    var isWordChar = function (ch) { return /[A-Za-z'’\-]/.test(ch); };
+    var idx = offset;
+    if (idx >= txt.length) idx = txt.length - 1;
+    if (idx > 0 && !isWordChar(txt[idx]) && isWordChar(txt[idx - 1])) idx = idx - 1;
+    if (!isWordChar(txt[idx])) return null;
+
+    var start = idx, end = idx + 1;
+    while (start > 0 && isWordChar(txt[start - 1])) start--;
+    while (end < txt.length && isWordChar(txt[end])) end++;
+
+    // обрезаем дефисы/апострофы по краям
+    while (start < end && !/[A-Za-z]/.test(txt[start])) start++;
+    while (end > start && !/[A-Za-z]/.test(txt[end - 1])) end--;
+
+    var word = txt.slice(start, end).trim();
+    if (!word || word.length < 2 || word.length > 42) return null;
+    if ((word.match(/[A-Za-z]/g) || []).length < 2) return null;
+
+    // проверяем, что тап действительно попал в само слово, а не в пустое поле сбоку
+    try {
+      var wr = document.createRange();
+      wr.setStart(node, start);
+      wr.setEnd(node, end);
+      var rect = wr.getBoundingClientRect();
+      var pad = 8;
+      if (x < rect.left - pad || x > rect.right + pad || y < rect.top - pad || y > rect.bottom + pad) {
+        return null;
+      }
+    } catch (e) {}
+
+    return { word: word, node: node };
+  }
+
+  function handleQuickTap(e) {
+    if (backdrop && !backdrop.hidden) return;
+    if (e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    var t = e.target;
+    if (!t || !t.closest || !t.closest('#app-main')) return;
+    if (t.closest('button, a, input, textarea, select, label, summary, [data-act], .dict-sheet, .dict-fab, .bottom-nav, .seg')) return;
+
+    // если пользователь выделил текст (фразу) — работает плавающая кнопка «Перевести», тап не мешает
+    var sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed && String(sel.toString() || '').trim().length > 0) return;
+
+    var hit = getWordAtPoint(e.clientX, e.clientY);
+    if (!hit) return;
+    hideFab();
+    var sentence = extractSentence(hit.node, hit.word);
+    lookupAndShow(hit.word, sentence);
+  }
+
   document.addEventListener('selectionchange', handleSelection);
   document.addEventListener('mouseup', handleSelection);
   document.addEventListener('touchend', handleSelection);
+  document.addEventListener('click', handleQuickTap);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !backdrop.hidden) closeSheet();
   });
