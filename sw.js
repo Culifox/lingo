@@ -1,6 +1,6 @@
-var CACHE_NAME = 'lingo-v23';
+var CACHE_NAME = 'lingo-v24';
 var ASSETS = [
-  './', './index.html', './styles.css', './app.js', './supabase.min.js',
+  './', './index.html', './styles.css', './app.js', './dict.js', './supabase.min.js',
   './murphy.js', './business.js', './lessons.js', './lessons2.js', './articles.js', './songs.js', './slang.js',
   './manifest.webmanifest', './dogs/dog-yikes.png', './dogs/dog-cool.png', './dogs/dog-no-way.png', './dogs/dog-welp.png', './dogs/dog-so-yeah.png', './dogs/dog-nerd.png', './dogs/dog-winter.png', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
@@ -21,6 +21,10 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
+  try {
+    var url = new URL(event.request.url);
+    if (url.origin !== self.location.origin) return;
+  } catch (e) {}
   event.respondWith(
     fetch(event.request).then(function (res) {
       if (res && res.status === 200 && res.type === 'basic') {

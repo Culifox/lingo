@@ -177,16 +177,24 @@
     var h = '<h1>Слова</h1><p class="sub">Твой личный словарик</p>';
     h += '<div class="card hero lime"><div class="hero-text"><div class="hero-title">Сегодня повторить</div><div class="hero-name">' + due + ' ' + plural(due, 'слово', 'слова', 'слов') + '</div>' +
       '<button class="btn navy"' + (due ? '' : ' disabled style="opacity:.5"') + ' data-act="review">Повторять</button></div>' + dog('dog-so-yeah', 'hero-cat') + '</div>';
-    h += '<h2>Добавить слово</h2><div class="card"><input id="w-en" class="inp" placeholder="Слово или фраза на английском" autocapitalize="off">' +
+    h += '<h2>Найти и добавить</h2><div class="card dict-search-card">' +
+      '<div class="dict-search-row"><input id="dict-q" class="inp" placeholder="Введи слово или фразу на английском" autocapitalize="off" autocomplete="off">' +
+      '<button class="btn" data-act="dict-search">Найти</button></div>' +
+      '<div class="cap" style="margin-top:6px">Словарь сам найдёт перевод, фразы и примеры — добавишь в 1 нажатие.</div></div>';
+    h += '<details class="card manual-box"><summary>Добавить вручную</summary>' +
+      '<div style="margin-top:10px"><input id="w-en" class="inp" placeholder="Слово или фраза на английском" autocapitalize="off">' +
       '<input id="w-ru" class="inp" placeholder="Перевод"><input id="w-ex" class="inp" placeholder="Пример (необязательно)">' +
-      '<button class="btn sage" data-act="add-word">Добавить</button></div>';
+      '<button class="btn sage" data-act="add-word">Добавить</button></div></details>';
     h += '<h2>Все слова (' + state.words.length + ')</h2>';
-    if (!state.words.length) h += '<div class="empty">' + dog('dog-yikes', 'big-cat') + '<br>Пока пусто. Добавь первое слово выше.</div>';
+    if (!state.words.length) h += '<div class="empty">' + dog('dog-yikes', 'big-cat') + '<br>Пока пусто. Найди первое слово выше или выдели его в статье.</div>';
     state.words.slice().reverse().forEach(function (w) {
       h += '<div class="card vrow"><div class="grow"><h3>' + esc(w.en) + '</h3><div class="cap">' + esc(w.ru) + (w.ex ? '<br><i>' + esc(w.ex) + '</i>' : '') + '</div></div><button class="x" data-act="del-word" data-id="' + w.id + '" aria-label="Удалить">×</button></div>';
     });
     main.innerHTML = h;
+    var dq = document.getElementById('dict-q');
+    if (dq) dq.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && dq.value.trim() && window.LINGO_DICT) window.LINGO_DICT.open(dq.value.trim(), ''); });
   }
+  function hasWord(en) { return state.words.some(function (w) { return norm(w.en) === norm(en); }); }
   function plural(n, a, b, c) { var m = n % 10, k = n % 100; return (m === 1 && k !== 11) ? a : (m >= 2 && m <= 4 && (k < 10 || k >= 20)) ? b : c; }
   function addWord(en, ru, ex) {
     en = (en || '').trim(); ru = (ru || '').trim();
@@ -358,6 +366,7 @@
     if (s.intro) {
       h += '<div class="art-intro">' + esc(s.intro) + '</div>';
     }
+    h += '<div class="dict-tip">Выдели любое слово или фразу — появится перевод и кнопка «+ В словарик»</div>';
     h += '<div class="song-head-row"><h2>Текст по куплетам</h2>' +
       '<button class="btn small ghost" data-act="toggle-song-tr">' + (ui.songTr ? 'Скрыть перевод' : 'Показать перевод') + '</button></div>' +
       '<div class="card">';
@@ -397,7 +406,9 @@
     var h = '<button class="back" data-act="close-article">← К статьям</button>' +
       '<div class="art-meta"><span class="pill">' + esc(a.level) + '</span><span class="pill winter">' + a.mins + ' мин</span></div>' +
       '<h1>' + esc(a.title) + '</h1><p class="sub">' + esc(a.ruTitle) + '</p>' +
-      '<div class="art-intro">' + esc(a.intro) + '</div><div class="card art-body">';
+      '<div class="art-intro">' + esc(a.intro) + '</div>' +
+      '<div class="dict-tip">Выдели любое слово или фразу — появится перевод и кнопка «+ В словарик»</div>' +
+      '<div class="card art-body">';
     a.sections.forEach(function (sec) {
       h += '<h3>' + esc(sec.h) + '</h3>' + sec.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
     });
@@ -447,6 +458,13 @@
     else if (a === 'check') { doCheck(); return; }
     else if (a === 'next') { ui.ex.i++; ui.ex.answered = false; ui.ex.pick = null; ui.ex.text = ''; }
     else if (a === 'mark') { state.units[ui.unit] = el.dataset.st; save(); toast(el.dataset.st === 'done' ? 'Отмечено' : 'Вернёмся позже'); ui.ex = null; ui.unit = null; }
+    else if (a === 'dict-search') {
+      var qEl = document.getElementById('dict-q');
+      var qv = qEl ? qEl.value.trim() : '';
+      if (!qv) { toast('Введи слово или фразу'); return; }
+      if (window.LINGO_DICT) window.LINGO_DICT.open(qv, '');
+      return;
+    }
     else if (a === 'add-word') {
       if (addWord(document.getElementById('w-en').value, document.getElementById('w-ru').value, document.getElementById('w-ex').value)) toast('Добавлено');
     }
@@ -504,6 +522,17 @@
     else if (a === 'logout') { sb.auth.signOut().then(function () { ui.user = null; render(); }); return; }
     render(); if (a !== 'pick') window.scrollTo(0, 0);
   });
+
+  /* ---------- мост для встроенного словаря ---------- */
+  window.LINGO_APP = {
+    addWord: function (en, ru, ex) {
+      var ok = addWord(en, ru, ex);
+      if (ok && ui.tab === 'words' && !ui.review) render();
+      return ok;
+    },
+    hasWord: hasWord,
+    toast: toast
+  };
 
   /* ---------- старт ---------- */
   render();
