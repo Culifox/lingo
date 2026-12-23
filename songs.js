@@ -5,6 +5,7 @@
     {
       id: 'song-last-christmas',
       season: 'winter',
+      cover: 'img/cover-last-christmas.jpg',
       level: 'A2–B1',
       title: 'Last Christmas',
       artist: 'Wham!',
@@ -98,6 +99,181 @@
           title: 'Конструкция «кто-то / что-то + to + глагол»',
           quote: 'someone to rely on • a shoulder to cry on',
           text: 'Очень удобный способ сказать «для чего нужен человек или предмет» без длинных придаточных. Обрати внимание, что предлог (on) остаётся в самом конце фразы!'
+        }
+      ]
+    },
+    {
+      id: 'song-shapeshift',
+      cover: 'img/cover-shapeshift.jpg',
+      level: 'B1–B2',
+      title: 'Shapeshift — The Midnight Remix',
+      artist: 'Dayseeker, The Midnight',
+      year: 2024,
+      ruTitle: 'Про тревогу, которая меняет тебя до неузнаваемости',
+      youtube: 'https://www.youtube.com/results?search_query=Dayseeker+The+Midnight+Shapeshift+Remix',
+      topics: ['Метафоры', 'Present Continuous', 'Эмоции', 'Synthwave'],
+      intro: 'Атмосферный ремикс от The Midnight: по словам солиста Dayseeker Рори Родригеса, трек про ежедневную тревожность — когда чувствуешь, что теряешь себя и смотришь на это со стороны.',
+      sections: [
+        {
+          label: 'Ключевые строки (Key Lines)',
+          lines: [
+            { en: 'You\'re turning into a shadow', ru: 'Ты превращаешься в тень' },
+            { en: 'You fall, but you levitate', ru: 'Ты падаешь, но словно зависаешь в воздухе' },
+            { en: 'I watch you shapeshift in front of me', ru: 'Я смотрю, как ты меняешь облик прямо у меня на глазах' },
+            { en: 'And drift to the dark', ru: 'И уплываешь во тьму' }
+          ]
+        },
+        {
+          label: 'Образ тревоги (Imagery)',
+          lines: [
+            { en: 'Wear your skin like it\'s a costume', ru: 'Носить твою кожу, словно это костюм' },
+            { en: 'There\'s something wicked in the way it moves', ru: 'Есть что-то зловещее в том, как это движется' },
+            { en: 'Terrorizing every part of you', ru: 'Терроризируя каждую частичку тебя' }
+          ]
+        }
+      ],
+      vocab: [
+        { en: 'shapeshift', ru: 'менять облик, превращаться в кого-то другого', ex: 'Stress can make people shapeshift into someone they barely recognise.' },
+        { en: 'turn into', ru: 'превращаться в (что-то / кого-то)', ex: 'A quick chat turned into a three-hour dinner.' },
+        { en: 'in front of me', ru: 'прямо передо мной, на моих глазах', ex: 'Everything changed right in front of me.' },
+        { en: 'drift to / away', ru: 'медленно уплывать, отдаляться', ex: 'We used to be close, but we drifted away.' },
+        { en: 'suffocate', ru: 'душить, задыхаться (и в прямом, и в переносном смысле)', ex: 'Too many rules make me feel suffocated.' },
+        { en: 'wicked', ru: 'зловещий, коварный (а в сленге ещё — «очень крутой»)', ex: 'That synth line sounds wicked.' }
+      ],
+      grammar: [
+        {
+          title: 'Present Continuous для постепенной перемены',
+          quote: 'You\'re turning into a shadow',
+          text: 'Когда что-то меняется прямо сейчас или развивается постепенно, в английском используют Present Continuous (be + V-ing). Это добавляет ощущение процесса: не «стал тенью», а «превращаешься».'
+        },
+        {
+          title: 'watch + someone + глагол без to',
+          quote: 'I watch you shapeshift in front of me',
+          text: 'После глаголов восприятия (watch, see, hear, feel) второй глагол ставится БЕЗ частицы to: не «watch you to shapeshift», а просто «watch you shapeshift» — значит, наблюдаешь всё действие целиком.'
+        },
+        {
+          title: 'there is + something + прилагательное',
+          quote: 'There\'s something wicked in the way it moves',
+          text: 'Очень естественная конструкция: прилагательное ставится ПОСЛЕ слов something / anything / nothing (something nice, nothing new, something wicked).'
+        }
+      ]
+    },
+    {
+      id: 'song-flower-hurricane',
+      cover: 'img/cover-flower-hurricane.jpg',
+      level: 'B1–B2',
+      title: 'Flower In A Hurricane',
+      artist: 'Justice, Tame Impala, SZA',
+      year: 2025,
+      ruTitle: 'Хрупкая любовь внутри шторма (саундтрек GTA VI)',
+      youtube: 'https://www.youtube.com/results?search_query=Justice+Tame+Impala+SZA+Flower+In+A+Hurricane',
+      topics: ['Идиомы', 'Контрасты', 'Время', 'GTA VI'],
+      intro: 'Коллаборация Justice, Tame Impala и SZA для GTA VI. Главный образ — цветок внутри урагана: про уязвимость, доверие с высокой ценой и жизнь «здесь и сейчас», пока всё вокруг несётся на скорости.',
+      sections: [
+        {
+          label: 'Припев (Chorus)',
+          lines: [
+            { en: 'Only love never hesitates', ru: 'Только любовь никогда не медлит (не сомневается)' },
+            { en: 'Only trust has a price to pay', ru: 'Только у доверия есть цена, которую нужно заплатить' },
+            { en: 'Like a flower in a hurricane', ru: 'Словно цветок внутри урагана' },
+            { en: 'We see the sun rise into another day', ru: 'Мы видим, как солнце встаёт над новым днём' }
+          ]
+        },
+        {
+          label: 'Ощущение скорости (Pre-Chorus)',
+          lines: [
+            { en: 'Let\'s take it fast, just like a flash', ru: 'Давай на скорости — как вспышка' },
+            { en: 'We don\'t let this life go rushing past', ru: 'Мы не позволяем жизни проноситься мимо' },
+            { en: 'I\'ll live it to the very last breath', ru: 'Я проживу её до самого последнего вздоха' }
+          ]
+        },
+        {
+          label: 'Финальная мысль (Outro)',
+          lines: [
+            { en: 'You know I think about it now and then', ru: 'Знаешь, я иногда думаю об этом' },
+            { en: 'Is it a matter of not if, but when?', ru: 'Это вопрос не «если», а «когда»?' },
+            { en: 'Somethin\' beautiful comin\' to an end', ru: 'Чего-то красивого, что подходит к концу' }
+          ]
+        }
+      ],
+      vocab: [
+        { en: 'hesitate', ru: 'колебаться, медлить, сомневаться', ex: 'Don\'t hesitate to ask if you need help.' },
+        { en: 'have a price to pay', ru: 'иметь свою цену (за что-то нужно расплатиться)', ex: 'Big dreams always have a price to pay.' },
+        { en: 'rush past', ru: 'проноситься мимо', ex: 'The year rushed past so quickly.' },
+        { en: 'to the very last breath', ru: 'до самого последнего вздоха', ex: 'They stood by each other to the very last breath.' },
+        { en: 'now and then', ru: 'время от времени, иногда', ex: 'I still listen to this album now and then.' },
+        { en: 'not if, but when', ru: 'не «если», а «когда» (про неизбежное)', ex: 'With our schedule, burnout is a matter of not if, but when.' },
+        { en: 'come to an end', ru: 'подойти к концу, закончиться', ex: 'All good trips come to an end.' }
+      ],
+      grammar: [
+        {
+          title: 'Let + объект + глагол без to',
+          quote: 'We don\'t let this life go rushing past',
+          text: 'После let («позволять») тоже не ставится to: let me know, let it go, let this life go. А конструкция go + V-ing добавляет ощущение стремительного движения.'
+        },
+        {
+          title: 'Усилитель «very» перед существительным',
+          quote: 'to the very last breath',
+          text: 'Слово very усиливает не только прилагательные (very good), но и конкретный момент или предел: the very next day, the very beginning, the very last breath — переводится как «самый».'
+        },
+        {
+          title: 'a matter of … — «дело / вопрос в …»',
+          quote: 'Is it a matter of not if, but when?',
+          text: 'Очень полезный оборот для уровня B1–B2: It\'s a matter of time (вопрос времени), It\'s a matter of habit (дело привычки).'
+        }
+      ]
+    },
+    {
+      id: 'song-die-on-this-hill',
+      cover: 'img/cover-die-on-this-hill.jpg',
+      level: 'B1–B2',
+      title: 'Die On This Hill',
+      artist: 'SIENNA SPIRO',
+      year: 2025,
+      ruTitle: 'Про упрямую верность и идиому «стоять до конца»',
+      youtube: 'https://www.youtube.com/results?search_query=SIENNA+SPIRO+Die+On+This+Hill',
+      topics: ['Идиомы', 'Modal would', 'Фразовые глаголы', 'Баллада'],
+      intro: 'Сильная эмоциональная баллада британской певицы SIENNA SPIRO. Вся песня держится на крутой английской идиоме «die on this hill» — стоять на своём до конца, даже когда это уже ранит тебя самого.',
+      sections: [
+        {
+          label: 'Главные строки (Chorus)',
+          lines: [
+            { en: 'I\'ll take my pride, stand here for you', ru: 'Я засуну гордость подальше и останусь здесь ради тебя' },
+            { en: 'No, I\'m not blind, just seeing it through', ru: 'Нет, я не слепа — просто довожу это до конца' },
+            { en: 'You\'d take my life just for the thrill', ru: 'Ты бы забрал мою жизнь просто ради азарта (острых ощущений)' },
+            { en: 'I\'ll take tonight and die on this hill', ru: 'Я выдержу эту ночь и буду стоять здесь до последнего' }
+          ]
+        },
+        {
+          label: 'Контраст обещаний (Verse)',
+          lines: [
+            { en: 'Got me to stay, said that you need me', ru: 'Уговорил меня остаться, сказал, что я тебе нужна' },
+            { en: 'Starved \'cause his words don\'t have a meaning', ru: 'Оголодала, потому что в его словах нет смысла' }
+          ]
+        }
+      ],
+      vocab: [
+        { en: 'die on this hill', ru: 'стоять на своём до победного конца, не отступать любой ценой', ex: 'Is this argument really the hill you want to die on?' },
+        { en: 'see something through', ru: 'довести дело до конца, пройти через всё до финала', ex: 'It\'s hard, but I\'m going to see this project through.' },
+        { en: 'just for the thrill', ru: 'чисто ради азарта / острых ощущений', ex: 'He tries dangerous sports just for the thrill.' },
+        { en: 'get someone to do something', ru: 'уговорить / заставить кого-то что-то сделать', ex: 'She somehow got me to agree to a 7 a.m. run.' },
+        { en: 'have a meaning', ru: 'иметь смысл, что-то значить', ex: 'Promises only work if your words have a meaning.' }
+      ],
+      grammar: [
+        {
+          title: 'I\'ll vs. You\'d — воля и предположение',
+          quote: 'I\'ll take tonight • You\'d take my life just for the thrill',
+          text: 'В припеве шикарный контраст: I\'ll (= I will) показывает твёрдое решение героини. А You\'d (= You would) — гипотезу «ты бы так поступил, если бы представился шанс».'
+        },
+        {
+          title: 'Разговорное сокращение get someone to …',
+          quote: 'Got me to stay',
+          text: 'В живой речи вместо формального persuade («убедить») носители почти всегда говорят get someone to + глагол: «He got me to stay» = «он меня уговорил остаться».'
+        },
+        {
+          title: 'Фразовый глагол see it through',
+          quote: 'I\'m not blind, just seeing it through',
+          text: 'Опять знакомое правило: местоимение it стоит внутри фразового глагола (между see и through). Значение — не просто «видеть насквозь», а «дойти в этом до самого конца».'
         }
       ]
     }

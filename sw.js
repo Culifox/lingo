@@ -1,8 +1,11 @@
-var CACHE_NAME = 'lingo-v26';
+var CACHE_NAME = 'lingo-v32';
 var ASSETS = [
   './', './index.html', './styles.css', './app.js', './dict.js', './supabase.min.js',
   './murphy.js', './business.js', './lessons.js', './lessons2.js', './articles.js', './songs.js', './slang.js',
-  './manifest.webmanifest', './dogs/dog-yikes.png', './dogs/dog-cool.png', './dogs/dog-no-way.png', './dogs/dog-welp.png', './dogs/dog-so-yeah.png', './dogs/dog-nerd.png', './dogs/dog-winter.png', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
+  './manifest.webmanifest',
+  './img/hero-lessons.jpg', './img/hero-articles.jpg', './img/hero-words.jpg', './img/hero-progress.jpg', './img/hero-winter.jpg',
+  './img/cover-last-christmas.jpg', './img/cover-shapeshift.jpg', './img/cover-flower-hurricane.jpg', './img/cover-die-on-this-hill.jpg',
+  './dogs/dog-yikes.png', './dogs/dog-cool.png', './dogs/dog-no-way.png', './dogs/dog-welp.png', './dogs/dog-so-yeah.png', './dogs/dog-nerd.png', './dogs/dog-winter.png', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', function (event) {

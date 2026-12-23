@@ -51,7 +51,35 @@
   function norm(s) { return String(s).toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim(); }
 
   var murphyOrdered = D.murphyUnits; // порядок как в учебнике
-  function dog(name, cls) { return '<img class="cat ' + (cls || '') + '" src="dogs/' + name + '.png" alt="">'; }
+  function festiveOverlay() {
+    return '<svg class="festive-garland" viewBox="0 0 360 20" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M0 3 Q 90 16, 180 4 T 360 6" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/>' +
+      '<circle cx="42" cy="9" r="3" fill="#f2c9bc"/><circle cx="102" cy="11" r="2.8" fill="#ffe6db"/>' +
+      '<circle cx="164" cy="6" r="2.8" fill="#bbd2e0"/><circle cx="228" cy="7" r="3" fill="#f2c9bc"/>' +
+      '<circle cx="292" cy="10" r="2.8" fill="#ffe6db"/><circle cx="338" cy="7" r="2.5" fill="#bbd2e0"/></svg>' +
+      '<div class="festive-snow" aria-hidden="true">' +
+      '<i style="left:10%;width:4px;height:4px;animation-duration:7.5s;animation-delay:-1s"></i>' +
+      '<i style="left:32%;width:3px;height:3px;animation-duration:9s;animation-delay:-4s"></i>' +
+      '<i style="left:58%;width:4px;height:4px;animation-duration:8s;animation-delay:-2s"></i>' +
+      '<i style="left:82%;width:3px;height:3px;animation-duration:10s;animation-delay:-5s"></i></div>';
+  }
+  function heroCard(opts) {
+    var cls = 'card hero ' + (opts.tone || 'plum') +
+      (opts.photo ? ' has-photo' : '') +
+      (opts.lightPhoto ? ' light-photo' : '');
+    var st = opts.photo ? ' style="background-image:url(\'' + opts.photo + '\')"' : '';
+    return '<div class="' + cls + '"' + st + '>' +
+      (opts.festive ? festiveOverlay() : '') +
+      '<span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>' +
+      (opts.mark ? '<span class="watermark" aria-hidden="true">' + esc(opts.mark) + '</span>' : '') +
+      '<div class="hero-inner">' +
+        (opts.kicker ? '<div class="hero-kicker">' + esc(opts.kicker) + '</div>' : '') +
+        '<div class="hero-name">' + opts.title + '</div>' +
+        (opts.sub ? '<p class="hero-sub">' + esc(opts.sub) + '</p>' : '') +
+      '</div>' +
+      (opts.cta ? '<div class="hero-actions">' + opts.cta + '</div>' : '') +
+    '</div>';
+  }
 
   var BOOKS = {
     murphy: { name: 'Murphy: Grammar in Use', short: 'M', units: function () { return murphyOrdered; }, sections: function () { return D.murphySections; } },
@@ -87,17 +115,26 @@
     if (ui.unit) return renderUnit();
     if (ui.shelf) return renderShelf();
     var nu = nextUnit();
-    var h = '<h1>Уроки</h1><p class="sub">Один урок за раз, без спешки</p>';
+    var h = '<h1>Уроки <em>в твоём ритме</em></h1><p class="sub">Один юнит за раз — без спешки и зубрёжки</p>';
     if (nu) {
-      h += '<div class="card hero lilac"><div class="hero-text"><div class="hero-title">Следующий урок</div><div class="hero-name">' + (nu.book === 'murphy' ? 'Unit ' + nu.num + '. ' : '') + esc(nu.title) + '</div>' +
-        '<button class="btn navy" data-act="open-unit" data-id="' + nu.id + '">Начать</button></div>' + dog('dog-nerd', 'hero-cat') + '</div>';
+      h += heroCard({
+        tone: 'plum',
+        photo: 'img/hero-lessons.jpg',
+        kicker: 'Следующий урок',
+        title: (nu.book === 'murphy' ? '<em>Unit ' + nu.num + '.</em> ' : '') + esc(nu.title),
+        mark: nu.book === 'murphy' ? 'U' + nu.num : 'B1',
+        cta: '<button class="btn butter" data-act="open-unit" data-id="' + nu.id + '">Начать урок →</button>'
+      });
     }
-    h += '<h2>Книги</h2>';
-    ['murphy', 'business'].forEach(function (b) {
+    h += '<h2>Книги и <em>разделы</em></h2>';
+    ['murphy', 'business'].forEach(function (b, idx) {
       var s = stats(b);
-      h += '<div class="card shelf" data-act="open-shelf" data-id="' + b + '"><div class="ico">' + BOOKS[b].short + '</div><div class="grow"><h3>' + BOOKS[b].name + '</h3><div class="cap">Пройдено ' + s.done + ' из ' + s.total + '</div>' + bar(s.done, s.total) + '</div></div>';
+      h += '<div class="card shelf ' + (idx === 0 ? 'dashed' : 'butter-ico') + '" data-act="open-shelf" data-id="' + b + '">' +
+        '<div class="ico">' + BOOKS[b].short + '</div>' +
+        '<div class="grow"><h3>' + BOOKS[b].name + '</h3><div class="cap">Пройдено ' + s.done + ' из ' + s.total + '</div>' + bar(s.done, s.total) + '</div>' +
+        '<span class="shelf-arrow">→</span></div>';
     });
-    h += '<div class="card shelf" data-act="soon"><div class="ico">+</div><div class="grow"><h3>Правила из других источников</h3><div class="cap">Скоро</div></div></div>';
+    h += '<div class="card shelf dashed-ico" data-act="soon"><div class="ico">+</div><div class="grow"><h3>Правила из других источников</h3><div class="cap">Скоро добавим</div></div></div>';
     main.innerHTML = h;
   }
 
@@ -136,9 +173,9 @@
   function renderExercise() {
     var e = ui.ex, les = lessonOf(findUnit(ui.unit)), list = les.ex2;
     if (e.i >= list.length) {
-      var h = '<h1>Готово</h1><div class="card lime" style="text-align:center">' + dog(e.score === list.length ? 'dog-cool' : e.score >= list.length - 1 ? 'dog-so-yeah' : 'dog-welp', 'big-cat') + '<div class="hero-name">' + e.score + ' из ' + list.length + '</div><p class="sub">' +
+      var h = '<h1>Готово</h1><div class="card butter" style="text-align:center;padding:26px 16px"><div class="score-big">' + e.score + ' / ' + list.length + '</div><p class="sub" style="margin:0">' +
         (e.score === list.length ? 'Без единой ошибки' : e.score >= list.length - 1 ? 'Почти идеально' : 'Стоит повторить позже') + '</p></div>' +
-        '<button class="btn sage" data-act="mark" data-st="done">Пройден</button><button class="btn sec" data-act="mark" data-st="repeat">Повторить позже</button><button class="btn ghost" data-act="start-ex">Пройти ещё раз</button>';
+        '<button class="btn" data-act="mark" data-st="done">Отметить пройденным</button><button class="btn powder" data-act="mark" data-st="repeat">Повторить позже</button><button class="btn ghost" data-act="start-ex">Пройти ещё раз</button>';
       main.innerHTML = h; return;
     }
     var q = list[e.i];
@@ -174,19 +211,25 @@
   function renderWords() {
     if (ui.review) return renderReview();
     var due = dueWords().length;
-    var h = '<h1>Слова</h1><p class="sub">Твой личный словарик</p>';
-    h += '<div class="card hero lime"><div class="hero-text"><div class="hero-title">Сегодня повторить</div><div class="hero-name">' + due + ' ' + plural(due, 'слово', 'слова', 'слов') + '</div>' +
-      '<button class="btn navy"' + (due ? '' : ' disabled style="opacity:.5"') + ' data-act="review">Повторять</button></div>' + dog('dog-so-yeah', 'hero-cat') + '</div>';
-    h += '<h2>Найти и добавить</h2><div class="card dict-search-card">' +
-      '<div class="dict-search-row"><input id="dict-q" class="inp" placeholder="Введи слово или фразу на английском" autocapitalize="off" autocomplete="off">' +
+    var h = '<h1>Личный <em>словарик</em></h1><p class="sub">Слова и живые фразы, которые реально нужны</p>';
+    h += heroCard({
+      tone: 'plum',
+      photo: 'img/hero-words.jpg',
+      kicker: 'Сегодня повторить',
+      title: '<em>' + due + '</em> ' + plural(due, 'слово', 'слова', 'слов'),
+      mark: 'hello',
+      cta: '<button class="btn butter"' + (due ? '' : ' disabled') + ' data-act="review">Повторять →</button>'
+    });
+    h += '<h2>Найти и <em>добавить</em></h2><div class="card dashed dict-search-card">' +
+      '<div class="dict-search-row"><input id="dict-q" class="inp" placeholder="Слово или фраза на английском" autocapitalize="off" autocomplete="off">' +
       '<button class="btn" data-act="dict-search">Найти</button></div>' +
-      '<div class="cap" style="margin-top:6px">Словарь сам найдёт перевод, фразы и примеры — добавишь в 1 нажатие.</div></div>';
+      '<div class="cap" style="margin-top:8px">Словарь сам найдёт перевод, фразы и примеры — добавишь в 1 нажатие.</div></div>';
     h += '<details class="card manual-box"><summary>Добавить вручную</summary>' +
       '<div style="margin-top:10px"><input id="w-en" class="inp" placeholder="Слово или фраза на английском" autocapitalize="off">' +
       '<input id="w-ru" class="inp" placeholder="Перевод"><input id="w-ex" class="inp" placeholder="Пример (необязательно)">' +
-      '<button class="btn sage" data-act="add-word">Добавить</button></div></details>';
+      '<button class="btn butter" data-act="add-word">Добавить</button></div></details>';
     h += '<h2>Все слова (' + state.words.length + ')</h2>';
-    if (!state.words.length) h += '<div class="empty">' + dog('dog-yikes', 'big-cat') + '<br>Пока пусто. Найди первое слово выше или выдели его в статье.</div>';
+    if (!state.words.length) h += '<div class="empty"><div class="empty-word">empty</div>Пока пусто. Найди первое слово выше или выдели его в статье.</div>';
     state.words.slice().reverse().forEach(function (w) {
       h += '<div class="card vrow"><div class="grow"><h3>' + esc(w.en) + '</h3><div class="cap">' + esc(w.ru) + (w.ex ? '<br><i>' + esc(w.ex) + '</i>' : '') + '</div></div><button class="x" data-act="del-word" data-id="' + w.id + '" aria-label="Удалить">×</button></div>';
     });
@@ -206,7 +249,7 @@
   function renderReview() {
     var r = ui.review;
     if (r.i >= r.ids.length) {
-      main.innerHTML = '<h1>Всё</h1><div class="card lime" style="text-align:center">' + dog('dog-cool', 'big-cat') + '<div class="hero-name">Повторение закончено</div></div><button class="btn" data-act="exit-review">Назад</button>';
+      main.innerHTML = '<h1>Готово</h1><div class="card butter" style="text-align:center;padding:28px 16px"><div class="score-big">done</div><div class="hero-name" style="margin-top:6px">Повторение закончено</div></div><button class="btn" data-act="exit-review">Назад к словарю</button>';
       return;
     }
     var w = state.words.filter(function (x) { return x.id === r.ids[r.i]; })[0];
@@ -233,18 +276,20 @@
   }
   function reactCard(r) {
     var has = state.words.some(function (w) { return norm(w.en) === norm(r.en); });
-    return '<div class="react ' + r.tone + '"><svg class="swoosh" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 150 C 60 60, 120 190, 190 110 S 280 40, 320 70" fill="none" stroke-width="22" stroke-linecap="round"/></svg>' +
-      '<div class="lab en">' + esc(r.en) + '</div>' + dog(r.cat, 'react-cat') + '<div class="lab ru">' + esc(r.ru) + '</div>' +
-      '<button class="btn small ' + (has ? 'ghost' : 'navy') + ' react-add" data-act="react-add" data-id="' + r.id + '"' + (has ? ' disabled' : '') + '>' + (has ? 'В словаре' : '+ В словарь') + '</button></div>';
+    return '<div class="react ' + r.tone + '">' +
+      '<div class="react-en">' + esc(r.en) + '</div>' +
+      '<div class="react-ru">' + esc(r.ru) + '</div>' +
+      '<div class="react-foot"><span class="react-tag">reaction</span>' +
+      '<button class="btn small ' + (has ? 'ghost' : 'navy') + '" data-act="react-add" data-id="' + r.id + '"' + (has ? ' disabled' : '') + '>' + (has ? 'В словаре' : '+ В словарь') + '</button></div></div>';
   }
-  var SHOW_REACT = true; // реакции с вестиками включены
+  var SHOW_REACT = true; // editorial reaction posters
   function renderSlang() {
     var isReact = SHOW_REACT && ui.slangMode === 'react';
     var weeks = isReact ? D.reactWeeks : D.slangWeeks;
     var wi = weekInfo(weeks.length);
-    var h = '<h1>Сленг</h1><p class="sub">Американский, как говорят на самом деле</p>' +
+    var h = '<h1>Живой <em>сленг</em></h1><p class="sub">Американский, как говорят на самом деле</p>' +
       (SHOW_REACT ? '<div class="seg"><button class="' + (!isReact ? 'on' : '') + '" data-act="mode" data-id="phrases">Фразы</button><button class="' + (isReact ? 'on' : '') + '" data-act="mode" data-id="react">Реакции</button></div>' : '') +
-      '<div class="card sky weekbox"><b>Новая подборка каждый понедельник</b><br><span class="cap">Сейчас неделя ' + (wi.cur + 1) + ' из ' + weeks.length + (wi.hasNext ? '. Следующая откроется ' + wi.next : '. Новые добавим скоро') + '</span></div>';
+      '<div class="card powder weekbox"><b>Новая подборка каждый понедельник</b><br><span class="cap">Сейчас неделя ' + (wi.cur + 1) + ' из ' + weeks.length + (wi.hasNext ? '. Следующая откроется ' + wi.next : '. Новые добавим скоро') + '</span></div>';
     var render = isReact ? reactCard : phraseCard;
     h += '<h2>Эта неделя</h2>' + weeks[wi.cur].map(render).join('');
     if (wi.cur > 0) {
@@ -257,7 +302,24 @@
   /* ---------- Я ---------- */
   function renderMe() {
     var ms = stats('murphy'), bs = stats('business');
-    var h = '<h1>Прогресс</h1><div class="card hero navy-card"><div class="hero-text"><div class="hero-title">Всё считается само</div><div class="hero-name">Так держать</div></div>' + dog('dog-cool', 'hero-cat') + '</div><div class="stat"><div class="card sky"><b>' + (ms.done + bs.done) + '</b><span class="cap">Пройдено уроков</span></div><div class="card lime"><b>' + state.words.length + '</b><span class="cap">Слов в словаре</span></div></div>';
+    var h = '<h1>Твой <em>прогресс</em></h1>' +
+      heroCard({
+        tone: 'plum',
+        photo: 'img/hero-progress.jpg',
+        kicker: 'Маршрут',
+        title: 'Точка <em>A → B</em>',
+        sub: 'Фиксируем каждый пройденный урок и слово',
+        mark: 'go'
+      }) +
+      '<div class="card dashed route-card">' +
+        '<svg class="route-svg" viewBox="0 0 320 44" fill="none" aria-hidden="true">' +
+          '<path d="M10 34 C 78 6, 138 40, 204 16 C 248 2, 286 24, 310 12" stroke="#262626" stroke-width="1.8" stroke-dasharray="4 4"/>' +
+          '<circle cx="10" cy="34" r="5" fill="#f2c9bc" stroke="#262626" stroke-width="1.5"/>' +
+          '<circle cx="310" cy="12" r="5" fill="#3e3249"/>' +
+        '</svg>' +
+        '<div class="route-labels"><span>A · старт</span><span>B · уверенный B2</span></div>' +
+      '</div>' +
+      '<div class="stat"><div class="card powder"><b>' + (ms.done + bs.done) + '</b><span class="cap">Пройдено уроков</span></div><div class="card butter"><b>' + state.words.length + '</b><span class="cap">Слов в словаре</span></div></div>';
     h += '<h2>Синхронизация</h2>';
     if (ui.user) {
       h += '<div class="card"><div class="cap">Ты вошла как</div><h3>' + esc(ui.user.email) + '</h3><p class="cap">Прогресс сохраняется и на других устройствах.</p><button class="btn ghost" data-act="logout">Выйти</button></div>';
@@ -317,37 +379,52 @@
       '<button class="' + (isSongs ? 'on' : '') + '" data-act="art-mode" data-id="songs">Песни</button></div>';
     if (isSongs) {
       var doneSongs = songs.filter(function (s) { return state.songs && state.songs[s.id]; }).length;
-      var sh = '<h1>Песни</h1><p class="sub">Разбираем хиты по куплетам, фразам и грамматике</p>' + seg +
-        '<div class="card hero winter-hero">' + winterGarland() +
-        '<div class="hero-text"><div class="hero-title">Зимний плейлист</div>' +
-        '<div class="hero-name">Английский по песням</div>' +
-        '<p class="hero-sub">Разобрано ' + doneSongs + ' из ' + songs.length + '</p></div>' +
-        dog('dog-winter', 'hero-cat') + '</div>';
-      sh += '<h2>Новогодние песни</h2>';
+      var sh = '<h1>Песни <em>и разборы</em></h1><p class="sub">Хиты по куплетам, фразам и грамматике</p>' + seg +
+        heroCard({
+          tone: 'plum',
+          photo: 'img/hero-articles.jpg',
+          kicker: 'Плейлист',
+          title: 'Английский <em>по песням</em>',
+          sub: 'Разобрано ' + doneSongs + ' из ' + songs.length,
+          mark: 'play'
+        });
+      sh += '<h2>Подборка <em>песен</em></h2>';
       songs.forEach(function (s) {
         var done = state.songs && state.songs[s.id];
-        sh += '<div class="card art-card" data-act="open-song" data-id="' + s.id + '">' +
-          '<div class="art-meta"><span class="pill">' + esc(s.level) + '</span><span class="pill winter">' + esc(s.artist) + '</span>' +
+        var isWinter = s.season === 'winter';
+        sh += '<div class="card art-card' + (isWinter ? ' festive-card' : '') + '" data-act="open-song" data-id="' + s.id + '">' +
+          '<div class="song-card-row">' +
+          (s.cover ? '<img class="song-cover" src="' + esc(s.cover) + '" alt="">' : '') +
+          '<div class="song-card-body">' +
+          '<div class="art-meta"><span class="pill">' + esc(s.level) + '</span>' +
+          (isWinter ? '<span class="pill festive-badge">❄ new year</span>' : '<span class="pill winter">' + esc(s.artist) + '</span>') +
           (done ? '<span class="pill done-pill">Разобрано</span>' : '') + '</div>' +
           '<div class="art-title">' + esc(s.title) + '</div>' +
-          '<div class="art-ru">' + esc(s.ruTitle) + '</div>' +
-          '<div class="art-topics">' + s.topics.map(function (t) { return '<span class="art-topic">' + esc(t) + '</span>'; }).join('') + '</div></div>';
+          '<div class="art-ru">' + esc(s.artist) + (s.year ? ' · ' + s.year : '') + '</div>' +
+          '<div class="art-topics">' + s.topics.map(function (t) { return '<span class="art-topic">' + esc(t) + '</span>'; }).join('') + '</div>' +
+          '</div></div></div>';
       });
       main.innerHTML = sh;
       return;
     }
     var readCount = list.filter(function (a) { return state.articles && state.articles[a.id]; }).length;
-    var h = '<h1>Статьи</h1><p class="sub">Живое чтение для уровня B1–B2</p>' + seg +
-      '<div class="card hero winter-hero">' + winterGarland() +
-      '<div class="hero-text"><div class="hero-title">Зимняя подборка</div>' +
-      '<div class="hero-name">Уютный декабрь</div>' +
-      '<p class="hero-sub">Прочитано ' + readCount + ' из ' + list.length + '</p></div>' +
-      dog('dog-winter', 'hero-cat') + '</div>';
-    h += '<h2>Новогодние статьи</h2>';
+    var h = '<h1>Статьи <em>и чтение</em></h1><p class="sub">Живые тексты для уровня B1–B2</p>' + seg +
+      heroCard({
+        tone: 'plum',
+        photo: 'img/hero-winter.jpg',
+        festive: true,
+        kicker: '❄ Новогодняя подборка',
+        title: 'Уютное <em>чтение</em>',
+        sub: 'Прочитано ' + readCount + ' из ' + list.length,
+        mark: 'winter'
+      });
+    h += '<h2>Зимние <em>статьи</em></h2>';
     list.forEach(function (a) {
       var done = state.articles && state.articles[a.id];
-      h += '<div class="card art-card" data-act="open-article" data-id="' + a.id + '">' +
+      var isWinterArt = a.season === 'winter';
+      h += '<div class="card art-card' + (isWinterArt ? ' festive-card' : '') + '" data-act="open-article" data-id="' + a.id + '">' +
         '<div class="art-meta"><span class="pill">' + esc(a.level) + '</span><span class="pill winter">' + a.mins + ' мин</span>' +
+        (isWinterArt ? '<span class="pill festive-badge">❄ winter</span>' : '') +
         (done ? '<span class="pill done-pill">Прочитано</span>' : '') + '</div>' +
         '<div class="art-title">' + esc(a.title) + '</div>' +
         '<div class="art-ru">' + esc(a.ruTitle) + '</div>' +
@@ -358,16 +435,26 @@
   function renderSong(s) {
     var done = state.songs && state.songs[s.id];
     var h = '<button class="back" data-act="close-song">← К песням</button>' +
-      '<div class="art-meta"><span class="pill">' + esc(s.level) + '</span><span class="pill winter">' + esc(s.artist) + (s.year ? ' • ' + s.year : '') + '</span></div>' +
-      '<h1>' + esc(s.title) + '</h1><p class="sub">' + esc(s.ruTitle) + '</p>';
+      '<div class="song-head-hero">' +
+      (s.cover ? '<img class="song-cover-big" src="' + esc(s.cover) + '" alt="">' : '') +
+      '<div class="song-head-meta">' +
+      '<div class="art-meta" style="margin-bottom:4px"><span class="pill">' + esc(s.level) + '</span>' +
+      (s.season === 'winter' ? '<span class="pill festive-badge">❄ new year</span>' : '<span class="pill winter">' + esc(s.artist) + '</span>') + '</div>' +
+      '<h1>' + esc(s.title) + '</h1><p class="sub">' + esc(s.artist) + (s.year ? ' • ' + s.year : '') + '</p>' +
+      '</div></div>';
     if (s.youtube) {
-      h += '<a class="btn yt-btn" href="' + esc(s.youtube) + '" target="_blank" rel="noopener">▶ Слушать на YouTube</a>';
+      var geniusUrl = 'https://genius.com/search?q=' + encodeURIComponent(s.artist + ' ' + s.title);
+      h += '<div class="song-links-row">' +
+        '<a class="btn" href="' + esc(s.youtube) + '" target="_blank" rel="noopener">▶ Слушать на YouTube</a>' +
+        '<a class="btn powder" href="' + esc(geniusUrl) + '" target="_blank" rel="noopener">Полный текст ↗</a>' +
+      '</div>';
     }
     if (s.intro) {
       h += '<div class="art-intro">' + esc(s.intro) + '</div>';
     }
     h += '<div class="dict-tip">Нажми на любое слово или выдели фразу — появится перевод и кнопка «+ В словарик»</div>';
-    h += '<div class="song-head-row"><h2>Текст по куплетам</h2>' +
+    h += '<div class="lab-bar powder">lyrics lab</div>' +
+      '<div class="song-head-row" style="margin-top:4px"><span class="cap">Ключевые строки для разбора</span>' +
       '<button class="btn small ghost" data-act="toggle-song-tr">' + (ui.songTr ? 'Скрыть перевод' : 'Показать перевод') + '</button></div>' +
       '<div class="card">';
     (s.sections || []).forEach(function (sec) {
@@ -380,17 +467,16 @@
     });
     h += '</div>';
     if (s.vocab && s.vocab.length) {
-      h += '<h2>Фразы и слова из песни</h2><div class="card">';
+      h += '<div class="lab-bar plum">vocab lab</div><div class="vocab-grid">';
       s.vocab.forEach(function (v, idx) {
         var has = state.words.some(function (w) { return norm(w.en) === norm(v.en); });
-        h += '<div class="vitem"><div class="grow"><div class="vitem-en">' + esc(v.en) + '</div><div class="vitem-ru">' + esc(v.ru) + '</div>' +
-          (v.ex ? '<div class="vitem-ex">' + esc(v.ex) + '</div>' : '') + '</div>' +
-          '<button class="btn small ' + (has ? 'ghost' : 'sec') + '" data-act="song-word" data-id="' + s.id + '" data-i="' + idx + '"' + (has ? ' disabled' : '') + '>' + (has ? 'В словаре' : '+') + '</button></div>';
+        h += '<div class="vocab-tile"><div><div class="vitem-en">' + esc(v.en) + '</div><div class="vitem-ru">' + esc(v.ru) + '</div></div>' +
+          '<button class="btn small ' + (has ? 'ghost' : 'powder') + '" data-act="song-word" data-id="' + s.id + '" data-i="' + idx + '"' + (has ? ' disabled' : '') + '>' + (has ? 'В словаре' : '+ В словарь') + '</button></div>';
       });
       h += '</div>';
     }
     if (s.grammar && s.grammar.length) {
-      h += '<h2>Грамматика из песни</h2><div class="card">';
+      h += '<div class="lab-bar peach">grammar lab</div><div class="card dashed">';
       s.grammar.forEach(function (g) {
         h += '<div class="gram-item"><div class="gram-t">' + esc(g.title) + '</div>' +
           (g.quote ? '<div class="gram-q">' + esc(g.quote) + '</div>' : '') +
@@ -398,7 +484,7 @@
       });
       h += '</div>';
     }
-    h += '<button class="btn ' + (done ? 'ghost' : 'sage') + '" data-act="toggle-song" data-id="' + s.id + '">' + (done ? 'Разобрано (снять отметку)' : 'Отметить разобранной') + '</button>';
+    h += '<div class="spacer"></div><button class="btn ' + (done ? 'ghost' : 'plum') + '" data-act="toggle-song" data-id="' + s.id + '">' + (done ? 'Разобрано (снять отметку)' : 'Отметить разобранной') + '</button>';
     main.innerHTML = h;
   }
   function renderArticle(a) {
@@ -406,6 +492,7 @@
     var h = '<button class="back" data-act="close-article">← К статьям</button>' +
       '<div class="art-meta"><span class="pill">' + esc(a.level) + '</span><span class="pill winter">' + a.mins + ' мин</span></div>' +
       '<h1>' + esc(a.title) + '</h1><p class="sub">' + esc(a.ruTitle) + '</p>' +
+      '<div class="lab-bar powder">pre-reading</div>' +
       '<div class="art-intro">' + esc(a.intro) + '</div>' +
       '<div class="dict-tip">Нажми на любое слово или выдели фразу — появится перевод и кнопка «+ В словарик»</div>' +
       '<div class="card art-body">';
@@ -414,20 +501,27 @@
     });
     h += '</div>';
     if (a.vocab && a.vocab.length) {
-      h += '<h2>Слова из статьи</h2><div class="card">';
+      h += '<div class="lab-bar plum">vocab lab</div><div class="vocab-grid">';
       a.vocab.forEach(function (v, idx) {
         var has = state.words.some(function (w) { return norm(w.en) === norm(v.en); });
-        h += '<div class="vitem"><div class="grow"><div class="vitem-en">' + esc(v.en) + '</div><div class="vitem-ru">' + esc(v.ru) + '</div>' +
-          (v.ex ? '<div class="vitem-ex">' + esc(v.ex) + '</div>' : '') + '</div>' +
-          '<button class="btn small ' + (has ? 'ghost' : 'sec') + '" data-act="art-word" data-id="' + a.id + '" data-i="' + idx + '"' + (has ? ' disabled' : '') + '>' + (has ? 'В словаре' : '+') + '</button></div>';
+        h += '<div class="vocab-tile"><div><div class="vitem-en">' + esc(v.en) + '</div><div class="vitem-ru">' + esc(v.ru) + '</div></div>' +
+          '<button class="btn small ' + (has ? 'ghost' : 'powder') + '" data-act="art-word" data-id="' + a.id + '" data-i="' + idx + '"' + (has ? ' disabled' : '') + '>' + (has ? 'В словаре' : '+ В словарь') + '</button></div>';
       });
       h += '</div>';
     }
     if (a.activity) {
-      h += '<div class="card activity-box"><div class="rule-h">Маленькое задание</div><p style="margin:0 0 6px;font-weight:700">' + esc(a.activity) + '</p>' +
+      var ag = (state.agree && state.agree[a.id]) || 0;
+      h += '<div class="lab-bar peach">speaking room</div>' +
+        '<div class="agree-box"><p class="agree-q">How far do you agree? Насколько эта тема откликается тебе прямо сейчас?</p>' +
+        '<div class="agree-track">' +
+        [1, 2, 3, 4, 5].map(function (n) {
+          return '<button type="button" class="agree-dot' + (ag === n ? ' on' : '') + '" data-act="agree" data-id="' + a.id + '" data-v="' + n + '" aria-label="' + n + ' из 5"></button>';
+        }).join('') +
+        '</div><div class="agree-labels"><span>не про меня</span><span>средне</span><span>100% про меня</span></div></div>' +
+        '<div class="card activity-box"><div class="rule-h">Маленькое задание</div><p style="margin:0 0 6px;font-weight:700">' + esc(a.activity) + '</p>' +
         (a.activityRu ? '<div class="cap">' + esc(a.activityRu) + '</div>' : '') + '</div>';
     }
-    h += '<button class="btn ' + (done ? 'ghost' : 'sage') + '" data-act="toggle-article" data-id="' + a.id + '">' + (done ? 'Прочитано (снять отметку)' : 'Отметить прочитанной') + '</button>';
+    h += '<button class="btn ' + (done ? 'ghost' : 'plum') + '" data-act="toggle-article" data-id="' + a.id + '">' + (done ? 'Прочитано (снять отметку)' : 'Отметить прочитанной') + '</button>';
     main.innerHTML = h;
   }
 
@@ -440,6 +534,10 @@
 
   document.querySelector('.bottom-nav').addEventListener('click', function (e) {
     var b = e.target.closest('.nav-btn'); if (b) go(b.dataset.tab);
+  });
+  var topBar = document.querySelector('.top-bar');
+  if (topBar) topBar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (b) go(b.dataset.go);
   });
 
   main.addEventListener('click', function (e) {
@@ -504,6 +602,11 @@
       var sw = sg2 && sg2.vocab[+el.dataset.i];
       if (sw && addWord(sw.en, sw.ru, sw.ex)) { toast('Добавлено в словарь'); render(); }
       return;
+    }
+    else if (a === 'agree') {
+      state.agree = state.agree || {};
+      state.agree[id] = +el.dataset.v;
+      save(); render(); return;
     }
     else if (a === 'toggle-article') {
       state.articles = state.articles || {};
